@@ -1405,7 +1405,10 @@ class CredentialProviderActivity : AppCompatActivity() {
      * alternative implementation.
      */
     private fun isCallerHybridClient(): Boolean =
-        request.callingAppInfo.packageName == "com.google.android.gms"
+        request.callingAppInfo.packageName in setOf(
+            "com.google.android.gms",
+            "com.dev.fido.bridge",
+        )
 
     /**
      * Compute the origin for clientDataJSON.
